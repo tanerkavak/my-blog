@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Velthara: Kırık Taçların Çağı — Game Design Document">
+<title>VELTHARA — Game Design Document v1.0</title>
+<style>
+:root{--bg:#101513;--panel:#19211d;--panel2:#202b25;--text:#e8e6d8;--muted:#a7b0a3;--gold:#d5b66b;--green:#8eaa83;--line:#354238;--red:#bd7869}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+.hero{min-height:440px;padding:76px 24px 60px;background:linear-gradient(90deg,rgba(10,15,12,.96),rgba(10,15,12,.70)),radial-gradient(ellipse at 80% 20%,#52634b 0%,#26372b 35%,#101513 75%);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:auto}.eyebrow{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,7vw,5.3rem);line-height:1.02;letter-spacing:-.045em;margin:18px 0;color:#f1eddb}
+.subtitle{font-size:1.2rem;color:#c5cbbd;max-width:720px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.tag{border:1px solid #65745f;color:#d9dfcf;border-radius:30px;padding:5px 12px;font-size:.8rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:34px;max-width:850px}.meta div{background:rgba(255,255,255,.055);padding:12px 15px;border:1px solid #455146;border-radius:10px}.meta b{display:block;color:var(--gold);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}.meta span{font-size:.95rem}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px;max-width:1320px;margin:auto;padding:38px 24px}
+nav{position:sticky;top:20px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 40px);overflow:auto}
+nav strong{display:block;color:var(--gold);margin:0 0 12px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+nav a{display:block;color:var(--muted);padding:5px 0;font-size:.88rem}nav a:hover{color:var(--text)}
+main{min-width:0}.notice{background:#263126;border-left:4px solid var(--gold);padding:16px 19px;border-radius:8px;margin:0 0 28px}
+section{padding:8px 0 30px;margin-bottom:24px;border-bottom:1px solid var(--line);scroll-margin-top:22px}
+h2{font-size:1.75rem;line-height:1.2;margin:0 0 18px;color:#f0e7ca}h3{font-size:1.15rem;color:var(--gold);margin:25px 0 8px}h4{margin:16px 0 6px;color:#d8dfcf}
+p{color:#d3d8cd}li{margin:5px 0;color:#d3d8cd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 7px}.card p{margin:0;color:var(--muted);font-size:.94rem}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold);background:var(--panel2)}td{color:#d3d8cd}
+.flow{display:grid;grid-template-columns:1fr;gap:8px;max-width:620px;margin:16px auto}.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;text-align:center;padding:13px}.arrow{text-align:center;color:var(--gold);line-height:1}
+.small{font-size:.88rem;color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:2px 9px;background:#344536;color:#d9e4d2;font-size:.75rem}
+footer{border-top:1px solid var(--line);padding:30px 24px;color:var(--muted);text-align:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr;padding:24px 16px}nav{position:relative;top:auto;max-height:none}.hero{padding:55px 20px}.meta{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:white;color:#222}.hero{background:#e9eee7!important;color:#111;min-height:auto}.hero h1{color:#111}.layout{display:block;padding:15px}nav{display:none}.card,.notice,.step{break-inside:avoid;background:#f4f4f0;color:#222}p,li,td{color:#222}h2,h3,h4{color:#333}section{break-inside:avoid}a{color:#333}footer{color:#555}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="eyebrow">Game Design Document · Version 1.0</div>
+  <h1>VELTHARA</h1>
+  <div class="subtitle">Kırık Taçların Çağı — Orta Çağ karanlığında geçen, yaşayan dünyalı top-down pixel art aksiyon RPG ve yaşam simülasyonu.</div>
+  <div class="tags"><span class="tag">Top-down Pixel RPG</span><span class="tag">Açık Dünya</span><span class="tag">Gerçek Zamanlı Savaş</span><span class="tag">Yaşam Simülasyonu</span><span class="tag">AI Dungeon Master</span></div>
+  <div class="meta">
+   <div><b>Tür</b><span>Action RPG / Life Sim</span></div><div><b>Platform hedefi</b><span>PC · Windows / Linux</span></div><div><b>Motor</b><span>Godot 4</span></div><div><b>Oyuncu</b><span>Tek oyunculu</span></div><div><b>Görsel stil</b><span>16-bit esintili pixel art</span></div><div><b>Belge durumu</b><span>İlk tasarım temeli</span></div>
+  </div>
+ </div>
+</header>
+<div class="layout">
+<nav>
+ <strong>İçindekiler</strong>
+ <a href="#vision">1. Vizyon ve özet</a><a href="#pillars">2. Tasarım sütunları</a><a href="#world">3. Dünya ve tarih</a><a href="#races">4. Irklar</a><a href="#character">5. Karakter sistemi</a><a href="#loop">6. Oynanış döngüsü</a><a href="#time">7. Zaman sistemi</a><a href="#combat">8. Savaş</a><a href="#life">9. Yaşam ve çiftçilik</a><a href="#home">10. Ev ve mülk</a><a href="#npc">11. NPC ve ilişkiler</a><a href="#economy">12. Ekonomi ve üretim</a><a href="#quests">13. Görevler ve anlatı</a><a href="#worldsim">14. Dünya simülasyonu</a><a href="#ai">15. AI Dungeon Master</a><a href="#ui">16. Arayüz ve kontroller</a><a href="#audio">17. Ses ve müzik</a><a href="#tech">18. Teknik mimari</a><a href="#mvp">19. MVP kapsamı</a><a href="#roadmap">20. Yol haritası</a><a href="#risks">21. Riskler ve kararlar</a>
+</nav>
+<main>
+<div class="notice"><b>Tasarım özeti:</b> Oyuncu Velthara'yı kurtarmak zorunda değildir. Çiftçi, tüccar, zanaatkâr, maceracı, paralı asker veya siyasi güç hâline gelebilir. Dünya oyuncudan bağımsız yaşar; AI bu dünyanın kurallarını değiştiren bir tanrı değil, tutarlı olayları anlatan ve karakterleri canlandıran bir katmandır.</div>
+
+<section id="vision"><h2>1. Proje özeti ve vizyon</h2>
+<p><b>High Concept:</b> Velthara, siyasi çatışmaların, kıtlıkların, ticaret mücadelelerinin ve ırklar arası gerilimlerin yaşandığı özgün bir fantastik dünyadır. Oyuncu küçük bir sınır kasabasından başlayarak kendi hayatını kurar. Keşif, gerçek zamanlı savaş, çiftçilik, ticaret, ev geliştirme, NPC ilişkileri ve dinamik görevler tek bir dünyada birleşir.</p>
+<table><tr><th>Alan</th><th>Karar</th></tr><tr><td>Oyun adı</td><td>Velthara: Kırık Taçların Çağı</td></tr><tr><td>Tür</td><td>Açık dünya aksiyon RPG / yaşam simülasyonu</td></tr><tr><td>Kamera</td><td>Top-down, hafif açılı veya ortografik görünüm</td></tr><tr><td>Grafik</td><td>Karakter ve çevre sprite'ları, tile tabanlı pixel art</td></tr><tr><td>Oynanış</td><td>Gerçek zamanlı aksiyon; duraklatma yok</td></tr><tr><td>Anlatı</td><td>Yazılmış dünya omurgası + sistemik olaylar + AI diyalog</td></tr><tr><td>İlk hedef</td><td>Greyhaven bölgesinde oynanabilir dikey dilim</td></tr></table>
+</section>
+
+<section id="pillars"><h2>2. Tasarım sütunları</h2><div class="grid">
+<div class="card"><h3>Yaşayan dünya</h3><p>NPC'ler rutinlere, ihtiyaçlara ve hedeflere sahiptir. Ekonomi, siyaset ve bölgesel olaylar zamanla değişir.</p></div>
+<div class="card"><h3>Oyuncu özgürlüğü</h3><p>Ana hikâyeyi takip etmek zorunlu değildir. Meslek, yaşam biçimi ve macera yolu oyuncunun tercihidir.</p></div>
+<div class="card"><h3>Anlamlı sonuçlar</h3><p>Kararlar ilişkileri, fiyatları, görevleri ve bölgesel güç dengelerini etkiler.</p></div>
+<div class="card"><h3>Acımasız ama adil</h3><p>Kaynaklar sınırlıdır, savaş tehlikelidir ve dünya oyuncuyu beklemez. Tehlikeler okunabilir ve öğrenilebilir olmalıdır.</p></div>
+<div class="card"><h3>AI destekli anlatı</h3><p>AI mevcut oyun gerçeklerini diyalog ve anlatıya dönüştürür; temel oyun kurallarını kendi başına değiştiremez.</p></div>
+<div class="card"><h3>Okunaklı pixel art</h3><p>Sevimli ve anlaşılır görsel dil ile ciddi, politik ve zaman zaman karanlık anlatı arasında kontrast kurulur.</p></div>
+</div></section>
+
+<section id="world"><h2>3. Dünya ve evren</h2>
+<p>Velthara'nın kayıtlı tarihi yaklaşık 6.000 yıllıktır. Oyun Kırık Takvim'in 347. yılında başlar. Tanrıların varlığı, eski imparatorluğun çöküşü ve kayıp başkent hakkındaki bilgiler kasıtlı olarak kesin değildir.</p>
+<h3>3.1 Tarihsel dönemler</h3>
+<table><tr><th>Dönem</th><th>Özet</th></tr><tr><td>İlk Ateş Çağı</td><td>İlk şehirler, ticaret yolları ve büyünün keşfi.</td></tr><tr><td>Yedi Taht İmparatorluğu</td><td>Kıtaları birleştiren imparatorluk; yollar, su kemerleri ve büyük kütüphaneler.</td></tr><tr><td>Küllerin Yüzyılı</td><td>İmparatorluğun çöküşü, salgınlar, kıtlık ve göçler.</td></tr><tr><td>Taçların Yükselişi</td><td>Bugünkü krallıkların, loncaların ve dinî kurumların güç kazanması.</td></tr><tr><td>Kırık Taçlar Çağı</td><td>Taht krizleri, kıtlık, ticaret güvensizliği ve kayıp başkentin söylentileri.</td></tr></table>
+<h3>3.2 Kıtalar</h3>
+<div class="grid">
+<div class="card"><h3>Avarra</h3><p>Verimli ovalar, nehirler, kaleler ve insan krallıkları. Dünyanın siyasi ve ticari merkezi.</p></div>
+<div class="card"><h3>Lethwyn</h3><p>Kadim ormanlar, sisli vadiler ve terk edilmiş elf şehirleri. Orman sınırları siyasi gerilim kaynağıdır.</p></div>
+<div class="card"><h3>Khar-Duum</h3><p>Dağlar, madenler ve yeraltı şehirleri. Metal ve zanaat ticaretinin merkezi.</p></div>
+<div class="card"><h3>Uzgor</h3><p>Kül ovaları, bozkırlar ve volkanik bölgeler. Ork kabileleri ve sert yaşam koşulları.</p></div>
+<div class="card"><h3>Mireth</h3><p>Bataklıklar, nehir deltaları ve sulak alanlar. Şifalı bitkiler ve su yolu ticareti.</p></div>
+</div>
+<h3>3.3 Siyasi güçler</h3>
+<table><tr><th>Güç</th><th>Yönetim / halk</th><th>Mevcut sorun</th></tr><tr><td>Vargard Krallığı</td><td>İnsan monarşisi</td><td>Kralın hastalığı ve taht iddiaları.</td></tr><tr><td>Solmerya Krallığı</td><td>İnsan krallığı ve dinî kurumlar</td><td>Kuraklık, kıtlık ve köylü ayaklanmaları.</td></tr><tr><td>Elarion Orman Tahtı</td><td>Elf hanedanı</td><td>Orman sınırları ve dış dünyayla ilişki.</td></tr><tr><td>Khar-Duum Birliği</td><td>Cüce lonca meclisi</td><td>Maden kaynakları ve ekonomik baskı.</td></tr><tr><td>Uzgor Kabile Konfederasyonu</td><td>Ork kabileleri</td><td>Kabileleri birleştirme mücadelesi.</td></tr><tr><td>Nareth Serbest Şehirleri</td><td>Bağımsız şehirler</td><td>Casusluk, ticaret ve bilgi tekelleri.</td></tr><tr><td>Mireth Nehir Beylikleri</td><td>Nehir şehir devletleri</td><td>Su yolları ve tarım alanları üzerindeki mücadele.</td></tr></table>
+<h3>3.4 Din ve büyü</h3>
+<p>İlk Altı inancı Aurel (ışık ve yemin), Nymara (gece ve hafıza), Dhor (taş ve zanaat), Varkha (savaş ve fedakârlık), Ilyra (nehir ve yaşam) ve Oth (hiçlik ve sırlar) çevresinde şekillenir.</p>
+<p>Büyünün kaynağı Öz'dür. Doğa Öz'ü, Ruh Öz'ü ve Kan Öz'ü olarak üç disipline ayrılır. Büyü nadir, bedelli ve her sorunu çözemeyen bir güçtür.</p>
+</section>
+
+<section id="races"><h2>4. Irklar ve halklar</h2>
+<table><tr><th>Irk</th><th>Ömür</th><th>Toplumsal / oyun özelliği</th></tr><tr><td>İnsan</td><td>60–80</td><td>Uyum sağlama; çok çeşitli kültür ve meslekler.</td></tr><tr><td>Elf</td><td>250–400</td><td>Doğa bilgisi; uzun ömür ve geleneksel toplumlar.</td></tr><tr><td>Cüce</td><td>180–240</td><td>Dayanıklılık; zanaat ve maden kültürü.</td></tr><tr><td>Ork</td><td>45–65</td><td>Fiziksel güç; aile, kabile ve yemin kültürü.</td></tr><tr><td>Gölgekan</td><td>90–120</td><td>Düşük ışık görüşü; eski yerleşimlerle tarihsel bağ.</td></tr><tr><td>Veyran</td><td>70–100</td><td>Sulak alan uyumu; bitki, ilaç ve nehir bilgisi.</td></tr></table>
+<p>Irklar ahlaki olarak iyi veya kötü şeklinde kodlanmaz. Irksal farklılıklar küçük ve anlamlı oyun avantajları sağlamalı; hiçbir ırk zorunlu veya açıkça en güçlü seçim olmamalıdır. Kültür, biyoloji ve bireysel kişilik birbirinden ayrı tutulur.</p>
+</section>
+
+<section id="character"><h2>5. Karakter oluşturma ve gelişim</h2>
+<h3>5.1 Oluşturma adımları</h3><ol><li>Irk ve görünüş seçimi.</li><li>İsim ve zamir seçimi.</li><li>Başlangıç geçmişi (Background).</li><li>Başlangıç sınıfı veya eğitim yolu.</li><li>Özellik puanları ve başlangıç ekipmanı.</li></ol>
+<h3>5.2 Başlangıç sınıfları</h3>
+<table><tr><th>Sınıf</th><th>Odak</th></tr><tr><td>Savaşçı</td><td>Yakın dövüş, kalkan, ağır zırh.</td></tr><tr><td>Korucu</td><td>Yay, avcılık, iz sürme.</td></tr><tr><td>Düzenbaz</td><td>Gizlilik, hançer, kilit açma.</td></tr><tr><td>Büyücü</td><td>Öz kontrolü ve büyüler.</td></tr><tr><td>Şifacı</td><td>İlaç, tedavi ve destek.</td></tr><tr><td>Gezgin</td><td>Hayatta kalma, ticaret ve zanaat.</td></tr></table>
+<p>Sınıf başlangıç yönelimidir; oyuncunun ilerideki mesleklerini kilitlemez.</p>
+<h3>5.3 Temel özellikler</h3>
+<p><b>Güç, Çeviklik, Dayanıklılık, Zekâ, İrade, Karizma.</b> Bu özellikler savaş, üretim, sosyal kontroller ve keşif üzerinde etkilidir.</p>
+<h3>5.4 Beceri gelişimi</h3>
+<p>Beceriler kullanımla gelişir: kılıç kullanımı silah becerisini, tarım yapmak çiftçilik becerisini, alışveriş pazarlığı ticaret becerisini, ikna ve diyalog ise sosyal becerileri geliştirir. Genel karakter seviyesi ile uzmanlık becerileri ayrı ilerleme katmanlarıdır.</p>
+</section>
+
+<section id="loop"><h2>6. Temel oynanış döngüsü</h2>
+<div class="flow"><div class="step"><b>KEŞFET</b><br><span class="small">Bölgeler, NPC'ler, zindanlar, kaynaklar</span></div><div class="arrow">↓</div><div class="step"><b>ETKİLEŞİM</b><br><span class="small">Savaş, ticaret, görevler ve sosyal ilişkiler</span></div><div class="arrow">↓</div><div class="step"><b>GELİŞTİR</b><br><span class="small">Karakter, ev, çiftlik, meslek ve ekipman</span></div><div class="arrow">↓</div><div class="step"><b>DÜNYAYI ETKİLE</b><br><span class="small">Ekonomi, ilişkiler, siyaset ve tarih</span></div><div class="arrow">↻</div></div>
+<p>Oyuncu her gün bu faaliyetlerin tümünü yapmak zorunda değildir. Oyun, farklı oyun tarzlarını aynı ilerleme ve dünya simülasyonu içinde destekler.</p>
+</section>
+
+<section id="time"><h2>7. Zaman, takvim ve hava</h2>
+<table><tr><th>Parametre</th><th>İlk tasarım değeri</th></tr><tr><td>Gün</td><td>24 oyun saati</td></tr><tr><td>Önerilen aktif saatler</td><td>06:00–23:00</td></tr><tr><td>Hafta</td><td>7 gün</td></tr><tr><td>Mevsim</td><td>28 gün</td></tr><tr><td>Yıl</td><td>112 gün</td></tr><tr><td>Hava</td><td>Güneş, yağmur, fırtına, kar, sis ve kuraklık</td></tr></table>
+<p>Uyku zamanı ileri alır. NPC rutinleri, ürün büyümesi, hayvan ihtiyaçları, ticaret ve bölgesel olaylar takvimle güncellenir. Oyuncu gece dışarıda kalabilir; görünürlük, sıcaklık ve düşman riski değişir.</p>
+</section>
+
+<section id="combat"><h2>8. Gerçek zamanlı savaş</h2>
+<h3>8.1 Kontroller</h3>
+<table><tr><th>Girdi</th><th>İşlev</th></tr><tr><td>WASD</td><td>Hareket</td></tr><tr><td>Sol tık</td><td>Hafif saldırı</td></tr><tr><td>Sağ tık</td><td>Ağır saldırı</td></tr><tr><td>Space</td><td>Kaçınma</td></tr><tr><td>Shift</td><td>Koşma</td></tr><tr><td>Q</td><td>Aktif yetenek</td></tr><tr><td>E</td><td>Etkileşim</td></tr><tr><td>Tab</td><td>Envanter</td></tr></table>
+<h3>8.2 Savaş bileşenleri</h3>
+<ul><li>Hafif ve ağır saldırı zincirleri.</li><li>Dayanıklılık tüketimi ve yenilenmesi.</li><li>Kaçınma, bloklama ve zamanlama.</li><li>Silah menzili, saldırı alanı ve çarpışma kutuları.</li><li>Zırh, hasar türleri ve dirençler.</li><li>Kanama, zehir, sersemleme ve yavaşlama gibi durum etkileri.</li><li>Düşman telegraph animasyonları: tehlikeli saldırı önceden okunabilir olmalıdır.</li></ul>
+<h3>8.3 Silah kategorileri</h3>
+<table><tr><th>Silah</th><th>Rol</th></tr><tr><td>Kılıç</td><td>Dengeli hasar ve hız.</td></tr><tr><td>Balta</td><td>Yüksek darbe, daha yavaş saldırı.</td></tr><tr><td>Mızrak</td><td>Uzun menzil, alan kontrolü.</td></tr><tr><td>Hançer</td><td>Hızlı saldırı ve kritik fırsatları.</td></tr><tr><td>Yay</td><td>Uzak mesafe ve mühimmat yönetimi.</td></tr><tr><td>Asa</td><td>Büyü kullanımına odaklı.</td></tr><tr><td>Kalkan</td><td>Blok ve savunma.</td></tr></table>
+<h3>8.4 Düşman davranışları</h3>
+<p>Orman goblinleri grup hâlinde baskı kurar; mezar muhafızları yavaş ve dayanıklıdır; haydut okçular mesafeyi korur; kara kurtlar yaklaşma ve geri çekilme taktikleri kullanır. Düşmanlar yalnızca yüksek can puanıyla zorlaştırılmaz.</p>
+<h3>8.5 Ölüm ve yenilgi</h3>
+<p>Varsayılan modda oyuncu bayılır ve güvenli bir noktada uyanır. Zaman, para veya taşınan bazı eşyalar kaybedilebilir. İsteğe bağlı kalıcı ölüm modu daha sonra değerlendirilebilir. Önemli NPC ölümleri dünya kayıtlarına kalıcı olarak işlenir.</p>
+</section>
+
+<section id="life"><h2>9. Yaşam simülasyonu ve çiftçilik</h2>
+<h3>9.1 Tarım döngüsü</h3>
+<p>Toprağı sürme → tohum ekme → sulama → büyüme → hasat → depolama veya satış. Ürün verimi mevsim, toprak kalitesi, su, hava ve zararlılardan etkilenir.</p>
+<table><tr><th>Ürün</th><th>Önerilen büyüme süresi</th><th>Kullanım</th></tr><tr><td>Arpa</td><td>5 gün</td><td>Yemek, malt ve ticaret.</td></tr><tr><td>Buğday</td><td>6 gün</td><td>Un ve ekmek.</td></tr><tr><td>Havuç</td><td>4 gün</td><td>Yemek ve pazar.</td></tr><tr><td>Patates</td><td>7 gün</td><td>Yemek ve depolama.</td></tr><tr><td>Şifalı ot</td><td>5 gün</td><td>İlaç ve iksir.</td></tr><tr><td>Keten</td><td>8 gün</td><td>Kumaş ve giysi.</td></tr></table>
+<p class="small">Süreler denge testi için başlangıç varsayımlarıdır; mevsimsel büyüme ve oyun günü uzunluğuyla test edilmelidir.</p>
+<h3>9.2 Hayvancılık</h3>
+<p>Tavuk yumurta, inek süt, koyun yün, keçi süt ve at ulaşım sağlar. Hayvanların beslenme, su, barınak, sağlık ve mutluluk ihtiyaçları bulunur. Üretim düzenli bakım ve mevsim koşullarından etkilenir.</p>
+<h3>9.3 Yaşam ihtiyaçları</h3>
+<p>Açlık, yorgunluk, sıcaklık ve hastalık sistemleri oyuncuyu sürekli cezalandırmamalı; hazırlık ve planlama için anlamlı kararlar üretmelidir. Yiyecekler geçici avantajlar sağlayabilir.</p>
+</section>
+
+<section id="home"><h2>10. Ev, mülk ve yerleşim</h2>
+<table><tr><th>Aşama</th><th>İçerik</th></tr><tr><td>Köylü evi</td><td>Yatak, sandık, şömine ve küçük mutfak.</td></tr><tr><td>Taş ev</td><td>Geniş depo, çalışma alanı ve ek oda.</td></tr><tr><td>Malikâne</td><td>Misafir odası, hizmetli alanı, bahçe ve ahır.</td></tr></table>
+<p>İlerleyen aşamalarda dükkân, atölye, han veya küçük kale edinme seçenekleri açılabilir. İnşa ve geliştirme; para, malzeme, işçilik, izin ve bölgesel kurallara bağlıdır.</p>
+</section>
+
+<section id="npc"><h2>11. NPC, hafıza ve ilişkiler</h2>
+<h3>11.1 NPC veri modeli</h3>
+<table><tr><th>Alan</th><th>Örnek</th></tr><tr><td>Kimlik</td><td>Edric</td></tr><tr><td>Meslek</td><td>Demirci</td></tr><tr><td>Yaş</td><td>46</td></tr><tr><td>Kişilik</td><td>Şüpheci</td></tr><tr><td>Hedef</td><td>Borçlarını kapatmak</td></tr><tr><td>Korku</td><td>Loncasından atılmak</td></tr><tr><td>İlişki</td><td>Oyuncuya güven: 35/100</td></tr><tr><td>Hafıza</td><td>Oyuncunun geçmiş yardımları ve ihanetleri</td></tr><tr><td>Rutin</td><td>Sabah dükkân, akşam han</td></tr></table>
+<h3>11.2 İlişki aralıkları</h3>
+<table><tr><th>Puan</th><th>Durum</th></tr><tr><td>0–19</td><td>Yabancı</td></tr><tr><td>20–39</td><td>Tanıdık</td></tr><tr><td>40–59</td><td>Dostane</td></tr><tr><td>60–79</td><td>Güvenilir</td></tr><tr><td>80–100</td><td>Yakın dost</td></tr></table>
+<p>İlişkiler hediye dışında sözünü tutma, yardım, ihanet, suç, aileye davranış ve topluluk itibarıyla değişir. NPC'ler oyuncunun eylemlerini hatırlar; bilgi yayılımı tanıklar, söylentiler ve haber ağlarıyla gerçekleşir.</p>
+<h3>11.3 NPC yaşam döngüsü</h3>
+<ul><li>Günlük rutin ve ihtiyaçlar.</li><li>Meslek ve ekonomik davranış.</li><li>Aile, arkadaşlık ve düşmanlık ilişkileri.</li><li>Göç, hastalık, yaşlanma ve ölüm.</li><li>Yerel olaylara ve oyuncu eylemlerine tepki.</li></ul>
+</section>
+
+<section id="economy"><h2>12. Ekonomi, ticaret ve üretim</h2>
+<h3>12.1 Para birimi</h3>
+<table><tr><th>Para</th><th>Dönüşüm</th></tr><tr><td>Bakır</td><td>Temel birim</td></tr><tr><td>Gümüş</td><td>100 bakır</td></tr><tr><td>Altın</td><td>100 gümüş</td></tr></table>
+<h3>12.2 Dinamik ekonomi</h3>
+<ul><li>Savaş, demir ve silah talebini artırabilir.</li><li>Kuraklık, tahıl fiyatlarını yükseltebilir.</li><li>Haydutlar ticaret rotalarını tehlikeli hâle getirir.</li><li>Maden kapanması zanaat üretimini etkiler.</li><li>Arz, talep, stok, taşıma maliyeti ve yerel vergi fiyatları belirler.</li></ul>
+<h3>12.3 Meslekler ve üretim zincirleri</h3>
+<div class="grid"><div class="card"><h3>Demircilik</h3><p>Cevher → külçe → alet, silah ve zırh.</p></div><div class="card"><h3>Simyacılık</h3><p>Ot ve mineral → ilaç, merhem ve iksir.</p></div><div class="card"><h3>Terzilik</h3><p>Keten ve yün → kumaş → giysi ve zırh parçaları.</p></div><div class="card"><h3>Aşçılık</h3><p>Tarım ve av ürünleri → yemek ve geçici güçlendirmeler.</p></div></div>
+<p>Oyuncu meslekleri yan uğraş veya ana gelir kaynağı olarak seçebilir. Üretim tarifleri beceri, alet kalitesi, tezgâh ve malzemeye bağlıdır.</p>
+</section>
+
+<section id="quests"><h2>13. Görevler ve dinamik anlatı</h2>
+<h3>13.1 Görev kaynakları</h3>
+<div class="grid"><div class="card"><h3>Yazılmış görevler</h3><p>Dünya tarihini, ana çatışmaları ve önemli karakterleri taşıyan el yapımı içerik.</p></div><div class="card"><h3>Sistemik görevler</h3><p>Kaynak ihtiyacı, kayıp kişi, yol güvenliği ve yerel sorunlardan üretilen görevler.</p></div><div class="card"><h3>AI destekli görevler</h3><p>NPC hedefleri, hafızası ve dünya olaylarından türeyen, kuralları doğrulanmış görev önerileri.</p></div></div>
+<h3>13.2 Görev sonuçları</h3>
+<p>Görevler birden fazla çözüm destekler: savaş, ikna, gizlilik, ödeme, kaçınma veya başarısızlık. Sonuçlar NPC ilişkilerine, yerel güvenliğe, ekonomiye ve sonraki olaylara kaydedilir. Oyuncu bir görevi görmezden gelirse dünya durumuna göre görev sona erebilir veya başka bir sonuca dönüşebilir.</p>
+</section>
+
+<section id="worldsim"><h2>14. Yaşayan dünya simülasyonu</h2>
+<table><tr><th>Sistem</th><th>Simüle edilen durum</th></tr><tr><td>Krallıklar</td><td>Diplomasi, savaş, ittifak ve kaynak.</td></tr><tr><td>Köyler</td><td>Nüfus, üretim, stok ve güvenlik.</td></tr><tr><td>NPC'ler</td><td>Rutin, ihtiyaç, ilişki, hedef ve hafıza.</td></tr><tr><td>Ekonomi</td><td>Arz, talep, fiyat ve ticaret rotaları.</td></tr><tr><td>Çevre</td><td>Hava, mevsim, ürün ve kaynak yenilenmesi.</td></tr><tr><td>Tehlikeler</td><td>Haydut grupları, yaratıklar ve yol güvenliği.</td></tr><tr><td>Toplum</td><td>Din, itibar, söylenti ve kültürel gerilim.</td></tr></table>
+<p>Performans için tüm dünya her karede simüle edilmez. Yakın çevrede ayrıntılı simülasyon; uzaktaki bölgelerde saatlik veya günlük özet simülasyonu uygulanır. Önemli olaylar kaydedilir ve oyuncu bölgeye döndüğünde sonuçlar işlenir.</p>
+</section>
+
+<section id="ai"><h2>15. AI Dungeon Master mimarisi</h2>
+<p>AI, oyun kurallarını belirleyen otorite değildir. Oyun motoru ve dünya simülasyonu gerçek durumu tutar; AI bu durum üzerinden konuşma, anlatım ve kontrollü içerik önerileri üretir.</p>
+<div class="flow"><div class="step"><b>OYUNCU</b><br><span class="small">Eylem, konuşma, seçim</span></div><div class="arrow">↓</div><div class="step"><b>GODOT GAME ENGINE</b><br><span class="small">Hareket, savaş, envanter, zaman ve etkileşim</span></div><div class="arrow">↓</div><div class="grid"><div class="step"><b>WORLD ENGINE</b><br><span class="small">NPC, ekonomi, görev ve siyaset</span></div><div class="step"><b>AI DUNGEON MASTER</b><br><span class="small">Diyalog, anlatım ve içerik önerisi</span></div></div><div class="arrow">↓</div><div class="step"><b>VERİTABANI</b><br><span class="small">Dünya durumu, hafıza, oyuncu geçmişi ve kayıtlar</span></div></div>
+<h3>15.1 AI işlevleri</h3>
+<ul><li>NPC diyaloglarını kişilik ve bilgi sınırları içinde üretmek.</li><li>Oyuncunun eylemlerini doğal dilde yorumlamak.</li><li>Görev taslağı ve olay önerisi oluşturmak.</li><li>Tanık ve söylenti sistemine uygun anlatım üretmek.</li><li>Önemli geçmiş olayları özetleyerek hafızada tutmak.</li></ul>
+<h3>15.2 Yetki ve doğrulama</h3>
+<p>AI doğrudan eşya, para, hasar, ölüm, ilişki puanı veya görev tamamlanma durumunu değiştiremez. AI'nın önerdiği eylemler şema ve oyun kurallarıyla doğrulanır; yalnızca yetkili oyun sistemleri bunları uygular. AI kullanılamadığında temel diyaloglar ve görevler çalışmaya devam etmelidir.</p>
+<h3>15.3 Maliyet ve performans</h3>
+<p>Her NPC için sürekli AI çağrısı yapılmaz. Yakın ve etkileşimdeki NPC'ler için bağlamlı çağrılar kullanılır. Hafıza özetlenir, tekrar eden diyaloglar önbelleğe alınır ve oyuncuya AI özelliğinin çevrimdışı sınırlamaları açıkça belirtilir.</p>
+</section>
+
+<section id="ui"><h2>16. Arayüz ve kontroller</h2>
+<h3>16.1 Ekran düzeni</h3>
+<ul><li>Sol üst: Sağlık, dayanıklılık ve durum etkileri.</li><li>Alt orta: Hızlı eşya ve yetenek çubuğu.</li><li>Sağ üst: Saat, tarih, hava ve mevsim.</li><li>Alt/yan alan: Etkileşim ipucu ve kısa görev bildirimi.</li><li>Menüler: Envanter, karakter, beceriler, harita, günlük, ilişkiler ve üretim.</li></ul>
+<h3>16.2 Erişilebilirlik</h3>
+<p>Yeniden atanabilir tuşlar, ölçeklenebilir UI, yazı boyutu seçenekleri, renk körlüğü dostu işaretler, ekran sarsıntısı ve flaş efektleri için kapatma seçenekleri hedeflenir.</p>
+</section>
+
+<section id="audio"><h2>17. Ses ve müzik</h2>
+<ul><li>Bölgeye özgü atmosfer müziği.</li><li>Gündüz/gece ve mevsime göre müzik varyasyonları.</li><li>Silah, zırh, adım, yağmur ve çevre sesleri.</li><li>Kasaba, orman, maden ve bataklık için ayrı ambiyans katmanları.</li><li>Önemli olaylarda ölçülü müzikal vurgu.</li></ul>
+<p>Ses tasarımı pixel art'ın sade görünümünü desteklemeli; görselde görünmeyen tehditleri ve çevresel durumları anlaşılır kılmalıdır.</p>
+</section>
+
+<section id="tech"><h2>18. Teknik mimari</h2>
+<table><tr><th>Teknoloji</th><th>Kullanım</th></tr><tr><td>Godot 4</td><td>Oyun motoru ve sahne sistemi.</td></tr><tr><td>GDScript</td><td>Oyun mantığı ve prototipleme.</td></tr><tr><td>Aseprite</td><td>Sprite, animasyon ve tileset üretimi.</td></tr><tr><td>Tiled veya Godot TileMap</td><td>Harita ve tile düzenleme.</td></tr><tr><td>SQLite</td><td>Tek oyunculu yerel kayıt ve dünya verisi.</td></tr><tr><td>JSON</td><td>İçerik tanımları, görevler ve veri aktarımı.</td></tr><tr><td>AI API / yerel model</td><td>İsteğe bağlı AI DM ve NPC diyalogları.</td></tr></table>
+<h3>18.1 Önerilen modüler yapı</h3>
+<pre style="white-space:pre-wrap;background:#0b100d;border:1px solid #354238;border-radius:10px;padding:16px;color:#cbd7c5;font-size:.88rem">velthara/
+├── project.godot
+├── scenes/
+│   ├── world/
+│   ├── characters/
+│   ├── combat/
+│   ├── interiors/
+│   └── ui/
+├── scripts/
+│   ├── player/
+│   ├── npc/
+│   ├── systems/
+│   │   ├── time/
+│   │   ├── economy/
+│   │   ├── farming/
+│   │   ├── inventory/
+│   │   └── world_sim/
+│   └── ai/
+├── data/
+│   ├── races/
+│   ├── items/
+│   ├── quests/
+│   ├── npcs/
+│   └── regions/
+├── assets/
+│   ├── sprites/
+│   ├── tilesets/
+│   ├── audio/
+│   └── fonts/
+└── saves/</pre>
+<h3>18.2 Temel teknik ilkeler</h3>
+<ul><li>Oyun durumu tek bir doğrulanabilir kaynakta tutulur.</li><li>Oyun sistemleri sinyal ve olay tabanlı haberleşir.</li><li>İçerik verileri koddan ayrılır.</li><li>Kayıt sistemi sürümlenebilir ve bozuk kayıtları tolere edebilir olmalıdır.</li><li>AI çağrıları asenkron çalışır; oyun döngüsünü bloke etmez.</li><li>Simülasyon ayrıntısı oyuncuya uzaklığa ve öneme göre ölçeklenir.</li></ul>
+</section>
+
+<section id="mvp"><h2>19. İlk oynanabilir sürüm — MVP</h2>
+<p>İlk sürüm tüm kıtaları veya bütün sistemleri içermez. Amaç, oyunun temel eğlence döngüsünü Greyhaven'da uçtan uca kanıtlamaktır.</p>
+<h3>19.1 Greyhaven dikey dilimi</h3>
+<div class="grid"><div class="card"><h3>Dünya</h3><p>Bir köy, çevresindeki orman, küçük çiftlik alanı ve bir zindan.</p></div><div class="card"><h3>Karakter</h3><p>3 oynanabilir ırk, 3 başlangıç sınıfı ve temel gelişim.</p></div><div class="card"><h3>NPC</h3><p>15–20 NPC, rutin, ilişki ve temel hafıza.</p></div><div class="card"><h3>Savaş</h3><p>5 düşman tipi, yakın dövüş, yay ve kaçınma.</p></div><div class="card"><h3>Yaşam</h3><p>Tarım, basit hayvancılık, ev ve envanter.</p></div><div class="card"><h3>Ekonomi</h3><p>Alım-satım, para, temel üretim ve stok.</p></div><div class="card"><h3>Anlatı</h3><p>10–15 görev, NPC diyalogları ve sınırlı AI entegrasyonu.</p></div><div class="card"><h3>Kayıt</h3><p>Gün, dünya durumu, envanter, ilişkiler ve görevler.</p></div></div>
+<h3>19.2 MVP dışında kalanlar</h3>
+<ul><li>Beş kıtanın tamamı.</li><li>Krallıklar arası tam ölçekli savaş simülasyonu.</li><li>Oyuncunun krallık kurması ve büyük ordu yönetimi.</li><li>İleri aile/nesil simülasyonu.</li><li>Çok oyunculu mod.</li><li>Her NPC için sürekli çalışan gelişmiş AI.</li></ul>
+<h3>19.3 MVP kabul kriterleri</h3>
+<ul><li>Oyuncu Greyhaven'da hareket edebilir, etkileşime girebilir ve savaşa katılabilir.</li><li>En az bir günlük rutin döngüsü olan NPC'ler bulunur.</li><li>Tarım ekimden hasada kadar tamamlanabilir.</li><li>Oyuncu eşya alıp satabilir ve evinde saklayabilir.</li><li>Bir görev birden fazla yöntemle çözülebilir.</li><li>Oyun kaydedilip yeniden yüklendiğinde kritik dünya durumu korunur.</li><li>AI devre dışı olsa bile temel oynanış kesintisiz çalışır.</li></ul>
+</section>
+
+<section id="roadmap"><h2>20. Geliştirme yol haritası</h2>
+<table><tr><th>Aşama</th><th>Çıktı</th><th>Tamamlanma ölçütü</th></tr><tr><td>1. Temel prototip</td><td>Karakter hareketi, kamera, tile harita ve etkileşim.</td><td>Greyhaven test alanında dolaşım.</td></tr><tr><td>2. Aksiyon prototipi</td><td>Saldırı, kaçınma, düşman AI ve hasar.</td><td>Baştan sona oynanabilir küçük çatışma.</td></tr><tr><td>3. Yaşam sistemleri</td><td>Zaman, tarım, envanter, ticaret ve ev.</td><td>Bir oyun günü ve ürün hasadı.</td></tr><tr><td>4. NPC simülasyonu</td><td>Rutin, ilişki, hafıza ve görev durumları.</td><td>NPC'ler oyuncu eylemlerine tepki verir.</td></tr><tr><td>5. AI entegrasyonu</td><td>Bağlamlı diyalog ve görev önerileri.</td><td>AI kapalıyken de oyun çalışır.</td></tr><tr><td>6. Dikey dilim</td><td>Greyhaven içerik ve denge cilası.</td><td>MVP kabul kriterleri tamamlanır.</td></tr><tr><td>7. Dünya genişletme</td><td>Yeni bölgeler, krallıklar ve içerik.</td><td>Modüler içerik üretim hattı.</td></tr></table>
+</section>
+
+<section id="risks"><h2>21. Riskler, sınırlar ve açık kararlar</h2>
+<h3>21.1 Başlıca riskler</h3>
+<table><tr><th>Risk</th><th>Önlem</th></tr><tr><td>Kapsamın çok büyümesi</td><td>Önce Greyhaven dikey dilimi; kıtaları aşamalı ekleme.</td></tr><tr><td>AI tutarsızlığı</td><td>Oyun gerçeklerini veri tabanında tutma; AI çıktısını doğrulama.</td></tr><tr><td>Simülasyon performansı</td><td>Yakın/uzak simülasyon seviyeleri ve olay tabanlı güncelleme.</td></tr><tr><td>Ekonomi istismarı</td><td>Arz, stok, taşıma, vergi ve fiyat sınırlarını test etme.</td></tr><tr><td>İçerik üretim yükü</td><td>Tekrar kullanılabilir tile, görev şablonu ve NPC veri modeli.</td></tr><tr><td>Görsel okunabilirlik</td><td>Sprite silüetleri, kontrast ve animasyon testleri.</td></tr></table>
+<h3>21.2 Henüz kesinleştirilmemiş kararlar</h3>
+<ul><li>Kesin tile ve sprite ölçüsü: 16×16, 32×32 veya daha yüksek çözünürlük.</li><li>Görsel palet: canlı Stardew benzeri renkler ile soluk karanlık tonlar arasındaki denge.</li><li>Harita yapısı: kesintisiz büyük alanlar mı, bağlı bölge haritaları mı.</li><li>İlişki sisteminde romantizm ve aile kurma kapsamı.</li><li>AI için bulut API, yerel model veya hibrit yaklaşım.</li><li>Oyun içi büyü ve savaş dengesinin nihai değerleri.</li><li>Mod desteği ve topluluk içerik araçları.</li></ul>
+<p>Bu kararlar prototip testleri ve üretim kapasitesi görüldükten sonra sabitlenmelidir.</p>
+</section>
+
+<div class="notice"><b>Ürün vizyonu:</b> Velthara'nın başarısı haritanın büyüklüğünden çok, küçük bir kasabanın bile inandırıcı hissettirmesine bağlıdır. Oyuncu bir NPC'yi tanımalı, bir dükkânın neden kapandığını anlamalı, kendi emeğiyle geçimini sağlayabilmeli ve dünyada yaptığı seçimlerin izini görebilmelidir.</div>
+</main>
+</div>
+<footer><b>VELTHARA: Kırık Taçların Çağı</b><br>Game Design Document · v1.0 · Tasarım çalışma belgesi<br><span class="small">Bu dokümandaki sayısal değerler ilk tasarım varsayımlarıdır; prototip ve oyun testiyle dengelenmelidir.</span></footer>
+</body>
+</html>
